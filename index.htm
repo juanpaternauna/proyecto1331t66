@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WaterMeter - Tarifa por Estrato Medellín</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #f0f8f7;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #007acc;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      text-align: center;
+    }
+
+    .sidebar img {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin: 15px 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      margin-left: 240px;
+      padding: 40px;
+      flex-grow: 1;
+    }
+
+    .section {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h2 {
+      color: #007acc;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #444;
+    }
+
+    .calculator {
+      margin-top: 15px;
+    }
+
+    .calculator input,
+    .calculator select {
+      padding: 10px;
+      width: 140px;
+      margin-right: 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .calculator button {
+      padding: 10px 15px;
+      background-color: #26a69a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .calculator button:hover {
+      background-color: #2bbbad;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 1.2em;
+      color: #00695C;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .gallery img {
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    .specs {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e6f4f1;
+      border-radius: 8px;
+    }
+
+    .specs h3 {
+      margin-bottom: 10px;
+      color: #004d66;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <!-- Logo -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Water_drop_icon.png" alt="WaterMeter Logo"/>
+    <h1>WaterMeter</h1>
+    <a onclick="mostrarSeccion('inicio')">🏠 Inicio</a>
+    <a onclick="mostrarSeccion('ayuda')">❓ Ayudas</a>
+    <a onclick="mostrarSeccion('tutoriales')">📺 Tutoriales</a>
+  </div>
+
+  <div class="content">
+    <!-- INICIO -->
+    <div class="section active" id="inicio">
+      <h2>Descripción del Proyecto</h2>
+      <p>
+        <strong>WaterMeter</strong> es un sistema inteligente para medir el consumo de agua. Esta herramienta permite visualizar el gasto en litros y calcular el costo aproximado en pesos colombianos, según el estrato y las tarifas reales de EPM en Medellín.
+      </p>
+
+      <h2>💧 Calculadora de Consumo - Medellín</h2>
+      <p>Selecciona el estrato y la cantidad de litros consumidos para estimar el valor.</p>
+      
+      <div class="calculator">
+        <select id="estrato">
+          <option value="1">Estrato 1</option>
+          <option value="2">Estrato 2</option>
+          <option value="3">Estrato 3</option>
+          <option value="4" selected>Estrato 4</option>
+          <option value="5">Estrato 5</option>
+          <option value="6">Estrato 6</option>
+        </select>
+
+        <input type="number" id="litros" placeholder="Litros consumidos" min="0" />
+        <button onclick="calcular()">Calcular</button>
+        <div class="result" id="resultado"></div>
+      </div>
+
+      <!-- Galería del prototipo -->
+      <h2>📷 Prototipo del Medidor</h2>
+      <div class="gallery">
+        <img src="https://media.discordapp.net/attachments/1281037541188964525/1431250261132968029/Imagen_de_WhatsApp_2025-10-24_a_las_06.55.49_5d975278.jpg?ex=68fcbb2d&is=68fb69ad&hm=3fd697bfe62de64e63e4571e35482512715486e630b8777331b9416dbd857a5b&=&format=webp&width=675&height=900" alt="Prototipo medidor de agua"/>
+        <img src="https://tse4.mm.bing.net/th/id/OIP.A8_PqTMFSpH_-GEK4RYB-AHaEF?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sensor de flujo"/>
+      </div>
+
+      <!-- Especificaciones -->
+      <div class="specs">
+        <h3>⚙️ Especificaciones de Uso</h3>
+        <ul>
+          <li>El dispositivo mide el flujo de agua en <b>litros</b> mediante un sensor YF-S201.</li>
+          <li>Cuenta con un sistema de <b>conteo</b> que se reinicia automáticamente cada cierto tiempo.</li>
+          <li>El sistema de <b>recopilación</b> almacena todos los consumos previos.</li>
+          <li>Aun si el equipo se apaga, los datos permanecen guardados en memoria.</li>
+          <li>La información se muestra en pantalla LCD y puede sincronizarse con la aplicación web.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AYUDA -->
+    <div class="section" id="ayuda">
+      <h2>❓ Ayudas</h2>
+      <p>
+        Aquí encontrarás información para entender cómo funciona el sistema:
+      </p>
+      <ul>
+        <li>Ingresa la cantidad de litros consumidos en el campo de texto.</li>
+        <li>Selecciona tu estrato socioeconómico.</li>
+        <li>Haz clic en <b>Calcular</b> para ver el valor aproximado en pesos.</li>
+        <li>Recuerda que los precios pueden variar según EPM.</li>
+      </ul>
+    </div>
+
+    <!-- TUTORIALES -->
+    <div class="section" id="tutoriales">
+      <h2>📺 Tutoriales</h2>
+      <p>
+        Mira algunos tutoriales de YouTube sobre el consumo de agua y facturación en Medellín:
+      </p>
+      <iframe width="560" height="315" src="https://youtube.com/shorts/1DcidPopAvA?feature=shared" title="Tutorial EPM Agua" frameborder="0" allowfullscreen></iframe>
+      <p>
+        Puedes buscar más videos directamente en YouTube sobre <b>EPM Agua Medellín</b>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Cambiar entre secciones
+    function mostrarSeccion(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Calculadora
+    function calcular() {
+      const litros = parseFloat(document.getElementById('litros').value);
+      const estrato = parseInt(document.getElementById('estrato').value);
+      const resultado = document.getElementById('resultado');
+
+      // Tarifas reales aproximadas (COP por litro)
+      const tarifas = {
+        1: 0.901,
+        2: 1.016,
+        3: 1.138,
+        4: 1.49963,
+        5: 2.101,
+        6: 2.200
+      };
+
+      if (!isNaN(litros) && litros >= 0) {
+        const precioPorLitro = tarifas[estrato];
+        const total = litros * precioPorLitro;
+
+        resultado.textContent = `💰 Total estimado para estrato ${estrato}: $${total.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} COP`;
+      } else {
+        resultado.textContent = "⚠️ Ingresa un número válido de litros.";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
